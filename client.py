@@ -94,6 +94,10 @@ def on_message(client, userdata, msg):
         print("Sending message", message["msg"])
         send(buf)
 
+        message["header"] += " at " + datetime.datetime.now().strftime(
+            "%a %-d %b, %-I:%M %p"
+        )
+
         with open("queue.json", "r") as f:
             queue = json.load(f)
             if queue == None:
