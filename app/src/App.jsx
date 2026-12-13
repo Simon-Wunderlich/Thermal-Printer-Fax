@@ -47,6 +47,7 @@ function App() {
           return
         videoCont.remove()
       }
+
     })
 
 
@@ -99,6 +100,7 @@ function App() {
         console.log("Connected to MQTT Broker");
         // 4. Subscribe after connecting
         client.subscribe("70656e6973/acknowledge")
+        client.subscribe("70656e6973/statusreply")
       },
       onFailure: (message) => {
         console.log("Connection Failed: " + message.errorMessage);
@@ -152,6 +154,24 @@ function App() {
       setJustSubmitted(false);
     }, 2000);
   }
+
+  function getActivePrinters()
+  {
+    if (clientRef.current && clientRef.current.isConnected()) {
+      const message = new Paho.Message(
+        JSON.stringify({
+          msg: "youalive?",
+        }),
+      );
+      message.destinationName = "70656e6973/status";
+      clientRef.current.send(message);
+    }
+    setTimeout(() =>
+    {
+      getActivePrinters()
+    }, 20000)
+  }
+  useEffect(()=>{getActivePrinters()})
 
   const handleFileChange = (event) => {
     const files = event.target.files;

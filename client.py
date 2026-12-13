@@ -47,6 +47,7 @@ def on_connect(client, userdata, flags, reason_code, properties=None):
     if reason_code == 0:
         client.subscribe(KEY + "/all", qos=1)
         client.subscribe(str(KEY) + str(os.getenv("TOPIC")), qos=1)
+        client.subscribe(KEY + "/statusask", qos=1)
         print(str(KEY) + str(os.getenv("TOPIC")))
         print("Subscribed")
 
@@ -61,39 +62,46 @@ def send_confirm(type):
     client.publish(KEY + "/acknowledge", json.dumps(send), qos=1)
 
 
+def send_alive():
+    send = {"topic": os.getenv("TOPIC")}
+    client.publish(KEY + "/statusreply", json.dumps(send), qos=1)
+
+
 def on_message(client, userdata, msg):
     msg = msg.payload.decode("utf-8")
     if len(msg) == 0:
         return
     id = random.randint(1111, 9999)
     message = json.loads(msg)
+    if message == "youalive?":
+        send_alive()
+    else:
+        payload = {"id": id, "msg": message}
+        if not btConnected:
+            send_confirm("q")
+            with open("queue.json", "r") as f:
+                queue = json.load(f)
+                if queue == None:
+                    queue = []
+                queue.append(payload)
+            with open("queue.json", "w") as f:
+                json.dump(queue, f, indent=4)
+        else:
+            send_confirm("p")
+        renderer = Renderer()
+        textImage = renderer.createBody(message)
+        buf = renderer.getBuffer(textImage)
+        print("Sending message", message["msg"])
+        send(buf)
 
-    payload = {"id": id, "msg": message}
-    if not btConnected:
-        send_confirm("q")
         with open("queue.json", "r") as f:
             queue = json.load(f)
             if queue == None:
                 queue = []
-            queue.append(payload)
+            if payload in queue:
+                queue = queue.remove(payload)
         with open("queue.json", "w") as f:
             json.dump(queue, f, indent=4)
-    else:
-        send_confirm("p")
-    renderer = Renderer()
-    textImage = renderer.createBody(message)
-    buf = renderer.getBuffer(textImage)
-    print("Sending message", message["msg"])
-    send(buf)
-
-    with open("queue.json", "r") as f:
-        queue = json.load(f)
-        if queue == None:
-            queue = []
-        if payload in queue:
-            queue = queue.remove(payload)
-    with open("queue.json", "w") as f:
-        json.dump(queue, f, indent=4)
 
 
 client = paho.Client(paho.CallbackAPIVersion.VERSION2)
