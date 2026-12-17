@@ -6,7 +6,6 @@
 #include <ArduinoJson.h>
 #include <WiFiManager.h>
 
-const std::string KEY = "hi";
 const String USER = "hi";
 
 
@@ -31,9 +30,30 @@ void setup() {
 }
 
 void print(JsonObject msg) {
-  // TODO
-  // Implement function
-  // Update parameter type
+  printer.justify('L');
+  printer.setSize('S');
+  printer.println(F(msg["header"]));
+  printer.setSize('M');
+  printer.println(F(msg["body"]));
+  
+  if (msg["img"]["has_data"]) {
+    printer.printBitmap(
+      msg["img"]["width"], 
+      msg["img"]["height"], 
+      msg["img"]["data"]
+    );
+  }
+  printer.feed(2);  
+}
+
+void printerSleep(void) {
+    printer.sleep();
+    delay(3000L);
+}
+
+void printerWakeUp(void) {
+    printer.wake();
+    printer.setDefault();
 }
 
 void poll() {
@@ -55,9 +75,17 @@ void poll() {
 
   int length = doc["count"];
 
+  if (length == 0) {
+    return;
+  }
+
+  printerWakeUp();
+  
   for(int i = 0; i < length; i++) {
     print(doc["messages"][i].to<JsonObject>());
   }
+
+  printerSleep();
 }
 
 void loop() {
