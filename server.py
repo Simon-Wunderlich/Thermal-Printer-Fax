@@ -39,6 +39,10 @@ def send_msg(user_id, sender, message, img_data=None):
     )
     with open("msgbank/" + user_id + ".json", "w") as f:
         json.dump(msgs, f, indent=4)
+    # bing bong- change
+    response = jsonify(msgs)
+    response.headers.add("Access-Control-Allow-Origin", "*")
+    return response
 
 
 if __name__ == "__main__":

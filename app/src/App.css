@@ -1,266 +1,78 @@
-@media only screen and (max-device-width: 1000px) and (orientation: portrait) {
-    body {
-        background-color: #141516;
-    }
-
-    .start {
-        position: absolute;
-        width: 100vw;
-        /*background-image: url("assets/FaxBoot_mobile.gif");*/
-        background-repeat: no-repeat;
-        background-size: contain;
-        z-index: 10000;
-        animation: linear turnOn 1s forwards;
-        animation-delay: 2.2s;
-        background-color: #141516;
-        /*background-position: calc(50% + 39px) 50%;*/
-        max-height: calc(100vw / 0.572222222);
-    }
-
-    .bg {
-        position: absolute;
-        width: 100vw;
-        height: 100vh;
-        background-image: url("assets/fax_desk_long-text_mobile.png");
-        background-repeat: no-repeat;
-        background-size: contain;
-        background-color: #141516;
-        /*background-position: calc(50% + 39px) 50%;*/
-        max-height: calc(100vw / 0.572222222);
-    }
-    .bg-blank {
-        position: absolute;
-        width: 100vw;
-        height: 100vh;
-        background-image: url("assets/fax_desk_long_mobile.png");
-        background-repeat: no-repeat;
-        background-size: contain;
-        background-color: #141516;
-        /*background-position: calc(50% + 39px) 50%;*/
-        max-height: calc(100vw / 0.572222222);
-    }
-
-    form {
-        position: absolute;
-        left: 12vw;
-        width: 77vw;
-        height: 27vh;
-        top: 20vh;
-        display: flex;
-        flex-wrap: nowrap;
-        flex-direction: column;
-        place-items: center;
-        place-content: center;
-    }
-    select {
-        position: absolute;
-        top: 7.5vh;
-        width: 54vw;
-        height: 1.4vh;
-        left: 12.6vw;
-        border: #727272 solid 1px;
-        border-left-width: 0.5vw;
-        font-size: 2vw;
-    }
-    #send {
-        position: absolute;
-        left: 66.7vw;
-        top: 7.5vh;
-        height: 1.4vh;
-        border-style: outset;
-        border-bottom-width: 0.1vh;
-        border-left: 1vw #e0e8f9;
-        font-size: 1.5vw;
-        background-color: #a8a8a8;
-        width: 5vw;
-        z-index: 100;
-    }
-    textarea {
-        resize: none;
-        position: absolute;
-        top: 9.1vh;
-        left: 4.6vw;
-        width: 66vw;
-        height: 14.3vh;
-    }
-    /*input[type="file"] {
-        position: absolute;
-        top: 2vh;
-        color: transparent;
-        left: 52vw;
-        height: 2vh;
-        font-size: 1vw;
-        font-weight: normal;
-        width: 8vw;
-        background-color: none;
-        outline: none;
-        border: none;
-    }*/
-    input[type="file"] {
-        display: none;
-    }
-
-    .custom-file-upload {
-        top: 5.6vh;
-        left: 52vw;
-        width: 12vw;
-        font-size: 1.4vw;
-        height: 1.2vh;
-        border: 1px groove #727272;
-        display: inline-block;
-        cursor: pointer;
-        position: absolute;
-        background-color: #a8a8a8;
-        padding: 0.1vw 1vw;
-    }
-    #submit_conf {
-        width: 3.5vw;
-        height: 3.5vw;
-        left: 89.7vw;
-        top: 70%;
-        border: groove yellowgreen 0.2vw;
-    }
-}
-@media only screen and (min-device-width: 1000px) {
-    .bg {
-        position: absolute;
-        width: 100vw;
-        height: 100vh;
-        background-image: url("assets/fax_desk_long-text.png");
-    }
-    .bg-blank {
-        position: absolute;
-        width: 100vw;
-        height: 100vh;
-        background-image: url("assets/fax_desk_long.png");
-    }
-
-    .start {
-        position: absolute;
-        width: 100vw;
-        background-repeat: no-repeat;
-        background-size: cover;
-        background-color: #141516;
-        max-height: calc(100vw / 0.572222222);
-        z-index: 10000;
-        animation: linear turnOn 1s forwards;
-        animation-delay: 2.2s;
-    }
-
-
-    form {
-        width: 473px;
-        height: 390px;
-        position: absolute;
-        left: 668px;
-        top: 254px;
-        display: flex;
-        flex-wrap: nowrap;
-        flex-direction: column;
-        place-items: center;
-        place-content: center;
-    }
-    select {
-        position: absolute;
-        top: 100px;
-        width: 334px;
-        height: 20px;
-        left: 78px;
-        border: #727272 solid 1px;
-        border-left-width: 2px;
-    }
-    #send {
-        position: absolute;
-        left: 412px;
-        top: 100px;
-        height: 20px;
-        border-style: outset;
-        border-bottom-width: 2px;
-        border-left: 1px #e8e8e8;
-        font-size: 11px;
-        background-color: #a8a8a8;
-        width: 32px;
-        z-index: 100;
-    }
-    textarea {
-        resize: none;
-        position: absolute;
-        top: 122px;
-        left: 29px;
-        width: 411px;
-        height: 197px;
-        outline: none;
-    }
-    input[type="file"] {
-        position: absolute;
-        top: 75px;
-        color: transparent;
-        left: 328px;
-        height: 18px;
-        font-size: 11px;
-        border: outset 1px #a8a8a8;
-        width: 65px;
-        background-color: #e8e8e8;
-        outline: none;
-        border: none;
-    }
-    .conf_light {
-        width: 23px;
-        height: 23px;
-        left: 1145px;
-        top: 700px;
-        border-radius: 100px;
-    }
-}
-#submit_conf {
-    position: absolute;
-    background-color: royalblue;
-    box-shadow: 1px 1px 30px 10px royalblue;
-    border-radius: 100vw;
-}
-#queue_conf
+#Desktop
 {
-    position: absolute;
-    background-color: orange;
-    box-shadow: 1px 1px 30px 10px orange;
-    border-radius: 100vw;
+    position:relative;
+    background-image: url(./assets/xp-background.jpg);
+    height: 62.5vw ;
+    width: 100vw;
+    background-size: 100vw;
+    height: 62.5vw;
+    background-repeat: no-repeat;
 }
-
-#print_conf
+#Email
 {
-    position: absolute;
-    background-color: lawngreen;
-    box-shadow: 1px 1px 30px 10px lawngreen;
-    border-radius: 100vw;
-}
-#fail_conf
-{
-    position: absolute;
-    background-color: red;
-    box-shadow: 1px 1px 30px 10px red;
-    border-radius: 100vw;
-}
-
-@keyframes turnOn {
-    0% {opacity: 100%;}
-    100% {opacity: 0%;}
-}
-
-.videoCont {
-    display: flex;
-    justify-content: center;
-    overflow: hidden;
-}
-
-.nameInput {
-    background-color: rgb(237, 237, 237);
-    height: 65px;
-    width: 200px;
     position: relative;
+    left:10%;
+    top:20%;
+    width: 70%;
+    height: 60%;
+    /*background-color: #2178E0 ;*/
+    background-image: linear-gradient(to bottom, #025CF9,#000C81);
+}
+#Email-Tasker
+{
+    float: right;
+    height: 4%;
+}
+#Email-Container
+{
+    position: relative;
+    left:1%;
+    width: 98%;
+    top:6%;
+    height:92%;
+    background-image: linear-gradient(to left, #F4F6F6,#EEE9D5);
+}
+
+.Email-Img-Button
+{
+    width: 5%;
+    aspect-ratio: 1;
+}
+
+#Email-Buttons
+{
+    height: 10%;
+}
+#Fax-Send-Button
+{
+    height: 100%;
+
+    aspect-ratio: 1
+}
+.Close-Button
+{
+    position: relative;
+    background-color: red;
+    color: white;
+    border: white solid 1%;
+    border-radius: 2%;
+    aspect-ratio: 1;
+    top:10%;
+    height: 80%;
+    /*wi*/
+    font-size: 10vm;
+}
+
+#Email-Info
+{
     display: flex;
-    justify-content: space-evenly;
-    border: #382b1d 2px solid;
-    border-top: #0000a8 10px solid;
     flex-direction: column;
-    padding: 15px;
+}
+
+#Email-Text
+{
+    position: absolute;
+    width: 99.5%;
+    height: 50%;
+    resize: none;
 }
