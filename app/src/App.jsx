@@ -1,6 +1,7 @@
 import "./index.css";
 import "./App.css";
 import { useState } from "react";
+import { useEffect } from "react";
 
 
 function App()
@@ -9,6 +10,7 @@ function App()
   const [messagee, setMessage] = useState("");
   const [img, setImg] = useState(null);
   const user = "test";
+  const [emailOpen,setEmailOpen] = useState(true);
   function changeMessage(e)
   {
     setMessage(e.target.value);
@@ -33,9 +35,9 @@ function App()
       }
     };
 
-  function BigImagebutton()
+  function BigImagebutton(file_path)
   {
-    return <><button onClick={sendMessage}><img className="Email-Img-Button" src="../src/assets/send.png"></img>hello</button></>
+    return <><button className="Email-Img-Button" onClick={sendMessage}><img className="Email-Img-Button" src={file_path}></img><p className="Email-Img-Button">send</p></button></>
   }
 
   async function sendMessage()
@@ -62,26 +64,34 @@ function App()
     setTo("");
     setMessage("");
   }
-  return <><div id="Desktop">
-    {/* Header
-      Subject
-      Recipients
-      Send Button
 
-    Body
-      Upload Media
-    Type Text*/}
-    <div id="Email">
-      <div id="Email-Tasker"><button className="Close-Button">X</button></div>
+  function close_email()
+  {
+    setEmailOpen(!emailOpen);
+  }
+
+  function EmailInfoStuff(beep,too,oninptu){
+    return <div className="Email-Info-Singular">
+    <img className="Email-Info" src={"../src/assets/"+beep+".png"}></img>
+    <label className="Email-Info" htmlFor={beep}>{beep}:</label>
+    <input className="Email-Info textbox" name={beep} value={too} onInput={oninptu}></input>
+  </div>
+  }
+
+  return <><div id="Desktop">
+    {emailOpen ? (
+      <div id="Email">
+      <div id="Email-Tasker"><button onClick={close_email} className="Close-Button">X</button></div>
       <div id="Email-Container">
-        {/* <div>useless buttons <button className="Useless-Button">File</button></div>*/}
-        <div id="Email-Buttons"><BigImagebutton></BigImagebutton></div>
-        <div id="Email-Info"><label htmlFor="To">To:</label><input name="To" value={to} onInput={changeTo}></input><label htmlFor="Subject">Subject:</label><input name="Subject"></input></div>
-        <div>formatting</div>
-        <div><input type="file" onChange={handleFileChange}></input></div>
-        <div><textarea id="Email-Text" value={messagee} onInput={changeMessage}></textarea></div>
+        <div id="Email-Gap"></div>
+        <div><button className="Useless-Button">File</button><button className="Useless-Button">View</button><button className="Useless-Button">hehe</button></div>
+        <div id="Email-Buttons">{BigImagebutton("../src/assets/send.png")}</div>
+          <div id="Email-Info">{EmailInfoStuff("To", to, changeTo)} {EmailInfoStuff("Subject")}</div>
+        <div><input type="file" id="file"onChange={handleFileChange} hidden></input> <label htmlFor="file"><img className="imageupload" src="../src/assets/attach.png"></img></label></div>
+        <div><textarea className="textbox" id="Email-Text" value={messagee} onInput={changeMessage}></textarea></div>
       </div>
     </div>
+    ):(<>hi</>)}
   </div></>
 }
 export default App;

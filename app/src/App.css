@@ -8,6 +8,43 @@
     height: 62.5vw;
     background-repeat: no-repeat;
 }
+label.Email-Info
+{
+    width: 2%;
+    align-self: center;
+    font-size: 90%;
+}
+input.Email-Info
+{
+    width: 100%;
+}
+
+.imageupload
+{
+    width: 3%;
+}
+.textbox
+{
+    border: #EDE8DB,groove,10px;
+    /*border: none;*/
+    border-radius: 0;
+}
+/*.textbox:active
+{
+    border: ;
+}*/
+.Email-Info
+{
+    margin-right: 1%;
+}
+img.Email-Info
+{
+    width: 2%;
+}
+.Email-Info-Singular
+{
+    display: flex;
+}
 #Email
 {
     position: relative;
@@ -33,10 +70,32 @@
     background-image: linear-gradient(to left, #F4F6F6,#EEE9D5);
 }
 
-.Email-Img-Button
+img.Email-Img-Button
+{
+    width: 50%;
+    aspect-ratio: 1;
+}
+Button.Email-Img-Button
 {
     width: 5%;
     aspect-ratio: 1;
+    background-color: transparent;
+    border: none;
+    border-right: #CDCEC0 solid 4px;
+
+}
+
+Button.Email-Img-Button:hover
+{
+    background-color: #EEE1D5;
+    width: 13%;
+}
+
+#Email-Gap
+{
+    height: 4%;
+    border: none;
+    border-bottom: #CDCEC0 solid 4px;
 }
 
 #Email-Buttons
@@ -75,4 +134,34 @@
     width: 99.5%;
     height: 50%;
     resize: none;
+}
+
+@media (max-width: 600px)
+{
+    #root
+    {
+        overflow: hidden;
+        height: 100vh;
+    }
+    #Email
+    {
+        position: relative;
+        left:35.3333%;
+        top:8vh;
+        width: 30%;
+        height: 80vh;
+        /*background-image: linear-gradient(to bottom, #025CF9,#000C81);*/
+    }
+    #Desktop
+    {
+        position:relative;
+        left:-100%;
+        background-image: url(./assets/xp-background.jpg);
+        width: 300%;
+        height: 100% ;
+        background-size: 100%;
+        /*height: 62.5vw;*/
+        /*background-repeat:round;*/
+        overflow: hidden;
+    }
 }
