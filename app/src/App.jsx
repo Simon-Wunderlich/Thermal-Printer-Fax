@@ -3,6 +3,7 @@ import "./scanlines.css"
 import "./App.css";
 import { useState} from "react";
 import { useFocusWithin } from '@mantine/hooks';
+import { useEffect } from "react";
 
 
 function App()
@@ -15,18 +16,20 @@ function App()
   const [emailOpen, setEmailOpen] = useState(true);
   const { ref, focused } = useFocusWithin();
 
+  useEffect(() => { console.log(focused) });
+
   function changeMessage(e)
   {
     setMessage(e.target.value);
     console.log(focused);
 
   }
-  function changeTo(e)
-  {
-    setTo(e.target.value);
-    console.log(e.target.value);
-    console.log(focused);
-  }
+  // function changeTo(e)
+  // {
+  //   setTo(e.target.value);
+  //   console.log(e.target.value);
+  //   console.log(focused);
+  // }
 
   const handleFileChange = (event) => {
       const files = event.target.files;
@@ -49,11 +52,12 @@ function App()
 
   async function sendMessage()
   {
-    console.log("sending");
-    if (messagee == "")
+    if (to==[]||(messagee==""&&img==null))
     {
       return
     }
+    console.log("sending");
+
     const response = await fetch(
       'https://fax.sorry.horse/server/set', {
         headers:
@@ -68,7 +72,7 @@ function App()
     // let cool = await response.json();
     // console.log(cool);0
     console.log("sending");
-    setTo("");
+    setTo([]);
     setMessage("");
   }
 
@@ -123,14 +127,28 @@ function App()
     </>
   }
 
+  function remove_reciever(e)
+  {
+    let newarr = [];
+    for (let i = 0; i < to.length; i++)
+    {
+      if (to[i] != e.target.value)
+      {
+        newarr.push(to[i])
+      }
+    }
+    setTo(newarr);
+  }
+
   function EmailRecievers()
   {
-    return <div className="Email-Info-Singular"  ref={ref}>
+    return <button className="Email-Info-Singular"  ref={ref}>
     <img className="Email-Info" src={"../src/assets/To.png"}></img>
-    <label className="Email-Info" htmlFor={"To"}>{"To"}:</label>
-      <input className="Email-Info textbox" name={"To"} value={to} onInput={changeTo} />
+      <label className="Email-Info" htmlFor={"To"}>{"To"}:</label>
+      <div className="replacementboxtext">{to.map((item) => <><p className="replacementboxtext">{item}</p><button onClick={remove_reciever} className="replacementboxtext" value={item}>x</button></>) }</div>
+      <input className="Email-Info textbox" disabled name={"To"} />
       <AllRecievers></AllRecievers>
-  </div>
+  </button>
   }
 
   return <><div id="Desktop">

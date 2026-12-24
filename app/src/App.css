@@ -18,6 +18,31 @@ input.Email-Info
 {
     width: 100%;
 }
+div.replacementboxtext
+{
+    background-color: transparent;
+    position: absolute;
+    width: 93%;
+    height: 93%;
+    top:4%;
+    right: 1%;
+    display: flex;
+    overflow: scroll;
+}
+p.replacementboxtext
+{
+    margin: 0;
+    display: inline;
+}
+button.replacementboxtext
+{
+    height: 50%;
+    aspect-ratio: 1;
+    align-self: center;
+    background-color: red;
+    font-size: 2vw;
+    margin-right: 5vw;
+}
 
 img.imageupload
 {
@@ -36,11 +61,12 @@ img.imageupload
 #popover
 {
     position: absolute;
-    top:30%;
+    top:100%;
     left:25%;
     width:70%;
     overflow: scroll;
     background-color: #E8E1D4;
+    z-index: 1;
 }
 
 input.Reciever
@@ -61,6 +87,9 @@ img.Email-Info
     display: flex;
     margin-bottom: 1vh;
     margin-top:1vh;
+    background-color: transparent;
+    border: none;
+    position: relative;
 }
 #Email
 {
@@ -234,6 +263,13 @@ div.Useless-Button
     img.imageupload
     {
         width: 7%;
+    }
+    div.replacementboxtext
+    {
+        width: 71%;
+        height: 93%;
+        top:4%;
+        right: 4%;
     }
 
 }
