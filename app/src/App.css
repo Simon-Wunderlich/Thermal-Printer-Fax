@@ -19,7 +19,7 @@ input.Email-Info
     width: 100%;
 }
 
-.imageupload
+img.imageupload
 {
     width: 3%;
 }
@@ -29,10 +29,10 @@ input.Email-Info
     /*border: none;*/
     border-radius: 0;
 }
-/*.textbox:active
+.textbox:focus
 {
-    border: ;
-}*/
+    outline: none ;
+}
 .Email-Info
 {
     margin-right: 1%;
@@ -44,6 +44,8 @@ img.Email-Info
 .Email-Info-Singular
 {
     display: flex;
+    margin-bottom: 1vh;
+    margin-top:1vh;
 }
 #Email
 {
@@ -67,7 +69,7 @@ img.Email-Info
     width: 98%;
     top:6%;
     height:92%;
-    background-image: linear-gradient(to left, #F4F6F6,#EEE9D5);
+    background-image: linear-gradient(to left,#EEE9D5,#F1F1EF,#F4F6F6);
 }
 
 img.Email-Img-Button
@@ -87,20 +89,22 @@ Button.Email-Img-Button
 
 Button.Email-Img-Button:hover
 {
-    background-color: #EEE1D5;
-    width: 13%;
+    background-color: #EEE0B5;
+
 }
 
 #Email-Gap
 {
-    height: 4%;
+    /*height: 4%;*/
     border: none;
-    border-bottom: #CDCEC0 solid 4px;
+    border-bottom: #CDCEC0 solid 0.3vh;
 }
 
 #Email-Buttons
 {
-    height: 10%;
+    height: fit-content;
+    border-bottom: #CDCEC0 solid 0.3vh;
+
 }
 #Fax-Send-Button
 {
@@ -126,6 +130,8 @@ Button.Email-Img-Button:hover
 {
     display: flex;
     flex-direction: column;
+    background-image: linear-gradient(to left, #EEE8DA,#EEE8D7);
+    /*background-color: (to left,#EEE9D5,#F1F1EF,#F4F6F6)*/
 }
 
 #Email-Text
@@ -135,7 +141,23 @@ Button.Email-Img-Button:hover
     height: 50%;
     resize: none;
 }
-
+button.Useless-Button
+{
+    background-color: transparent;
+    border: none;
+    width: 100%;
+}
+button.Useless-Button:hover
+{
+    background-color: #E7E3D1 ;
+    border: none;
+}
+div.Useless-Button
+{
+    display: flex;
+    justify-content: space-around;
+    width: 50%;
+}
 @media (max-width: 600px)
 {
     #root
@@ -164,4 +186,38 @@ Button.Email-Img-Button:hover
         /*background-repeat:round;*/
         overflow: hidden;
     }
+    Button.Email-Img-Button
+    {
+        width: 15%;
+        aspect-ratio: 1;
+        background-color: transparent;
+        border: none;
+        border-right: #CDCEC0 solid 0.3vh;
+        /*font-size: 1vw;*/
+
+    }
+    img.Email-Img-Button
+    {
+        width: 90%;
+        aspect-ratio: 1;
+    }
+    img.Email-Info
+    {
+        width: 8%;
+    }
+    input.Email-Info
+    {
+        width: 70%;
+    }
+    label.Email-Info
+    {
+        width: 13vw;
+        align-self: center;
+        font-size: 90%;
+    }
+    img.imageupload
+    {
+        width: 7%;
+    }
+
 }

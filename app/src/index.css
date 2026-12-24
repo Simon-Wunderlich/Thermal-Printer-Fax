@@ -1,6 +1,15 @@
 * {
   padding : 0;
   margin : 0;
-  font-family:Tahoma,sans-serif;
-  font-size: 0.6vw;
+  /*font-family:"../src/assets/tahoma.ttf";*/
+  /*font-size: 0.6vw;*/
+  font-size: 8pt;
+  }
+
+  @media (max-width: 600px)
+  {
+      *
+      {
+          font-size: 4vw;
+      }
   }

@@ -1,4 +1,5 @@
 import "./index.css";
+import "./scanlines.css"
 import "./App.css";
 import { useState } from "react";
 import { useEffect } from "react";
@@ -79,17 +80,24 @@ function App()
   }
 
   return <><div id="Desktop">
+    <div className="scanline">
+      <img className="cristal" id="image" src="../src/assets/texture.png"/>
+			</div>
     {emailOpen ? (
       <div id="Email">
       <div id="Email-Tasker"><button onClick={close_email} className="Close-Button">X</button></div>
       <div id="Email-Container">
-        <div id="Email-Gap"></div>
-        <div><button className="Useless-Button">File</button><button className="Useless-Button">View</button><button className="Useless-Button">hehe</button></div>
+          <div className="Useless-Button"><button className="Useless-Button">File</button><button className="Useless-Button">View</button><button className="Useless-Button">hehe</button></div>
+          <div id="Email-Gap"></div>
         <div id="Email-Buttons">{BigImagebutton("../src/assets/send.png")}</div>
-          <div id="Email-Info">{EmailInfoStuff("To", to, changeTo)} {EmailInfoStuff("Subject")}</div>
-        <div><input type="file" id="file"onChange={handleFileChange} hidden></input> <label htmlFor="file"><img className="imageupload" src="../src/assets/attach.png"></img></label></div>
+          <div id="Email-Info">
+            {EmailInfoStuff("To", to, changeTo)} <br />{EmailInfoStuff("Subject")}
+            <div><input type="file" id="file"onChange={handleFileChange} hidden></input> <label htmlFor="file"><img className="imageupload" src="../src/assets/attach.png"></img></label></div>
+          </div>
+
         <div><textarea className="textbox" id="Email-Text" value={messagee} onInput={changeMessage}></textarea></div>
       </div>
+
     </div>
     ):(<>hi</>)}
   </div></>
