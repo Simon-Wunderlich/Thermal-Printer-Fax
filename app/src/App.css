@@ -60,6 +60,7 @@ img.imageupload
 }
 #popover
 {
+    display: none;
     position: absolute;
     top:100%;
     left:25%;
@@ -67,6 +68,11 @@ img.imageupload
     overflow: scroll;
     background-color: #E8E1D4;
     z-index: 1;
+}
+
+.Email-Info-Singular:focus-within #popover
+{
+    display: block;
 }
 
 input.Reciever

@@ -2,34 +2,29 @@ import "./index.css";
 import "./scanlines.css"
 import "./App.css";
 import { useState} from "react";
-import { useFocusWithin } from '@mantine/hooks';
-import { useEffect } from "react";
 
 
 function App()
 {
-  const [recievers,setRecievers] = useState(["All","Akira","Simon","Chris"])
+  const [recievers,setRecievers] = useState(["All","Akira","Simon","Chris","Lachie","Fab"])
   const [to, setTo] = useState([]);
   const [messagee, setMessage] = useState("");
   const [img, setImg] = useState(null);
   const user = "test";
   const [emailOpen, setEmailOpen] = useState(true);
-  const { ref, focused } = useFocusWithin();
-
-  useEffect(() => { console.log(focused) });
 
   function changeMessage(e)
   {
     setMessage(e.target.value);
-    console.log(focused);
+    // console.log(focused);
 
   }
   // function changeTo(e)
-  // {
-  //   setTo(e.target.value);
-  //   console.log(e.target.value);
-  //   console.log(focused);
-  // }
+  {
+    // setTo(e.target.value);
+    // console.log(e.target.value);
+    // console.log(focused);
+  }
 
   const handleFileChange = (event) => {
       const files = event.target.files;
@@ -57,7 +52,6 @@ function App()
       return
     }
     console.log("sending");
-
     const response = await fetch(
       'https://fax.sorry.horse/server/set', {
         headers:
@@ -119,9 +113,11 @@ function App()
   function AllRecievers()
   {
     return <>
-      {focused ? (<div id="popover">
+
+        <div id="popover">
         {recievers.map((item,index) => (<><input key={index} className="Reciever"type="button" onClick={add_reciever} value={item}></input></>))}
-      </div>) : (<></>)}
+        </div>
+
 
 
     </>
@@ -142,7 +138,7 @@ function App()
 
   function EmailRecievers()
   {
-    return <button className="Email-Info-Singular"  ref={ref}>
+    return <button className="Email-Info-Singular">
     <img className="Email-Info" src={"../src/assets/To.png"}></img>
       <label className="Email-Info" htmlFor={"To"}>{"To"}:</label>
       <div className="replacementboxtext">{to.map((item) => <><p className="replacementboxtext">{item}</p><button onClick={remove_reciever} className="replacementboxtext" value={item}>x</button></>) }</div>
