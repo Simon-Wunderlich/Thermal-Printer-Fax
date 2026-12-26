@@ -2,6 +2,7 @@ import "./index.css";
 import "./scanlines.css"
 import "./App.css";
 import { useState} from "react";
+import { useEffect } from "react";
 
 
 function App()
@@ -9,15 +10,22 @@ function App()
   const [recievers,setRecievers] = useState(["All","Akira","Simon","Chris","Lachie","Fab"])
   const [to, setTo] = useState([]);
   const [messagee, setMessage] = useState("");
+  const [subject, setSubject] = useState("");
   const [img, setImg] = useState(null);
   const user = "test";
   const [emailOpen, setEmailOpen] = useState(true);
+  const [signInOpen, setSignInOpen] = useState(false);
+  const [isImgNull,setIsImgNull] = useState(true);
 
   function changeMessage(e)
   {
     setMessage(e.target.value);
-    // console.log(focused);
-
+    console.log(isImgNull());
+    console.log(img);
+  }
+  function changeSubject(e)
+  {
+    setSubject(e.target.value);
   }
   // function changeTo(e)
   {
@@ -25,14 +33,24 @@ function App()
     // console.log(e.target.value);
     // console.log(focused);
   }
+  function delete_img()
+  {
+    setImg(null);
+  }
+  useEffect(() =>
+  {
+    setIsImgNull(img == null);
+  },[img])
 
   const handleFileChange = (event) => {
+    console.log("hi");
       const files = event.target.files;
       if (files && files.length > 0) {
         const uploadedFile = files[0];
         const reader = new FileReader();
 
         reader.onload = async (event) => {
+          console.log("hello");
           const fileData = event.target.result.toString();
           setImg(fileData);
         };
@@ -60,7 +78,7 @@ function App()
         },
         method: "POST",
         body:
-            JSON.stringify({user_id:to,sender:user,message:messagee,img_data:img})
+            JSON.stringify({user_id:to,sender:user,message:messagee,img_data:img,subj:subject})
     },
     );
     // let cool = await response.json();
@@ -74,12 +92,16 @@ function App()
   {
     setEmailOpen(!emailOpen);
   }
+  function close_signin()
+  {
+    setSignInOpen(!signInOpen);
+  }
 
-  function EmailInfoStuff(beep,too,oninptu){
+  function EmailInfoStuff(){
     return <div className="Email-Info-Singular">
-    <img className="Email-Info" src={"../src/assets/"+beep+".png"}></img>
-    <label className="Email-Info" htmlFor={beep}>{beep}:</label>
-    <input className="Email-Info textbox" name={beep} value={too} onInput={oninptu} ></input>
+    <img className="Email-Info" src={"../src/assets/Subject.png"}></img>
+    <label className="Email-Info" htmlFor={"Subject"}>{"Subject"}:</label>
+    <input className="Email-Info textbox" name={"Subject"} value={subject} onInput={changeSubject} ></input>
   </div>
   }
 
@@ -153,9 +175,9 @@ function App()
 			</div>
     {emailOpen ? (
       <div id="Email">
-      <div id="Email-Tasker"><button onClick={close_email} className="Close-Button">X</button></div>
+      <div className="Tab-Header"><h1>Fax Client</h1><button onClick={close_email} className="Close-Button">X</button></div>
       <div id="Email-Container">
-          <div className="Useless-Button"><button className="Useless-Button">File</button><button className="Useless-Button">View</button><button className="Useless-Button">hehe</button></div>
+          <div className="Useless-Button"><button className="Useless-Button" id="File-Button">File<label htmlFor="file" id="File-Dropdown">Insert</label></button><button className="Useless-Button">View</button><button className="Useless-Button">hehe</button></div>
           <div id="Email-Gap"></div>
         <div id="Email-Buttons">{BigImagebutton("../src/assets/send.png")}</div>
           <div id="Email-Info">
@@ -163,14 +185,24 @@ function App()
             {/* {AllRecievers()}*/}
             {EmailInfoStuff("Subject")}
 
-            <div><input type="file" id="file"onChange={handleFileChange} hidden></input> <label htmlFor="file"><img className="imageupload" src="../src/assets/attach.png"></img></label></div>
+            <div className="bottom-field">
+              <input type="file" id="file" onChange={handleFileChange} hidden></input> <label htmlFor="file"><img className="imageupload" src="../src/assets/attach.png"></img></label>
+              {isImgNull ? (<></>):(<><img className="bottom-field" src={img}></img><button onClick={delete_img} className="bottom-field">x</button></>)}
+            </div>
           </div>
 
         <div><textarea className="textbox" id="Email-Text" value={messagee} onInput={changeMessage}></textarea></div>
       </div>
 
     </div>
-    ):(<>hi</>)}
+    ) : (<>{signInOpen ? (<></>): (<button onClick={close_email} className="Email-Desktop"><img className="Email-Desktop" src="../src/assets/fax.png"></img></button>)}</>)}
+
+    {signInOpen ? (<div className="Sign-In">
+    <div className="Tab-Header"><h1>Signer Inner</h1><button onClick={close_signin} className="Close-Button">X</button></div>
+
+    </div>) : (<>{emailOpen ? (<></>):(<button className="Signin-Desktop" onClick={close_signin} ><img className="Signin-Desktop" src="../src/assets/signin.png"></img></button>) }</>)}
+
   </div></>
+
 }
 export default App;

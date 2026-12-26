@@ -70,6 +70,84 @@ img.imageupload
     z-index: 1;
 }
 
+button.Email-Desktop
+{
+    background-color: transparent;
+    width: 20vw;
+    position: relative;
+    left: 45%;
+    top:40vh;
+    border: none;
+}
+img.Email-Desktop
+{
+    width: 100%;
+}
+button.Signin-Desktop
+{
+    background-color: transparent;
+    width: 20vw;
+    position: relative;
+    left: 30%;
+    top:15vh;
+    border: none;
+}
+img.Signin-Desktop
+{
+    width: 100%;
+}
+.Sign-In
+{
+    position: relative;
+    left:42%;
+    top:20%;
+    width: 20%;
+    height: 20vh;
+    /*background-color: #2178E0 ;*/
+    background-image: linear-gradient(to bottom, #025CF9,#000C81);
+}
+#File-Button
+{
+    position: relative;
+}
+#File-Dropdown
+{
+    position: absolute;
+    display: none;
+    width: 150%;
+    height: fit-content;
+    background-color: #acacac;
+}
+#File-Button:focus-within #File-Dropdown
+{
+    display: block;
+}
+div.bottom-field
+{
+    height: min-content;
+    position: relative;
+}
+img.bottom-field
+{
+    height: 1%;
+    width: 5%;
+    position: relative;
+}
+button.bottom-field
+{
+    position: absolute;
+    background-color: red;
+    /*height: 2%;*/
+    width: 3%;
+    aspect-ratio: 1;
+    /*position: relative;*/
+    /*top: 0;*/
+    font-size: 40%;
+    top:10%;
+
+}
+
+
 .Email-Info-Singular:focus-within #popover
 {
     display: block;
@@ -112,12 +190,19 @@ img.Email-Info
     float: right;
     height: 4%;
 }
+.Tab-Header
+{
+    height: fit-content;
+    display: flex;
+    justify-content: space-between;
+    padding: 1%;
+}
 #Email-Container
 {
     position: relative;
     left:1%;
     width: 98%;
-    top:6%;
+    top:0;
     height:92%;
     background-image: linear-gradient(to left,#EEE9D5,#F1F1EF,#F4F6F6);
 }
