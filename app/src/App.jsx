@@ -7,15 +7,23 @@ import { useEffect } from "react";
 
 function App()
 {
-  const [recievers,setRecievers] = useState(["All","Akira","Simon","Chris","Lachie","Fab"])
+  const [recievers,setReievers] = useState(["All","Akira","Simon","Chris","Lachie","Fab"])
   const [to, setTo] = useState([]);
   const [messagee, setMessage] = useState("");
   const [subject, setSubject] = useState("");
   const [img, setImg] = useState(null);
-  const user = "test";
+  const [user,setUser] = useState("");
   const [emailOpen, setEmailOpen] = useState(true);
   const [signInOpen, setSignInOpen] = useState(false);
-  const [isImgNull,setIsImgNull] = useState(true);
+  const [isImgNull, setIsImgNull] = useState(true);
+  const [formUsername, setFormUsername] = useState("");
+  const [formPassword, setFormPassword] = useState("");
+  const [token, setToken] = useState("");
+
+  function signin_request()
+  {
+    return;
+  }
 
   function changeMessage(e)
   {
@@ -27,12 +35,15 @@ function App()
   {
     setSubject(e.target.value);
   }
-  // function changeTo(e)
+  function changeFormUsername(e)
   {
-    // setTo(e.target.value);
-    // console.log(e.target.value);
-    // console.log(focused);
+    setFormUsername(e.target.value);
   }
+  function changeFormPassword(e)
+  {
+    setFormPassword(e.target.value);
+  }
+
   function delete_img()
   {
     setImg(null);
@@ -67,7 +78,16 @@ function App()
   {
     if (to==[]||(messagee==""&&img==null))
     {
-      return
+      alert("Cannot send an Empty Message");
+      console.log("Code 01: Invalid Message");
+      return;
+    }
+    if (user == "")
+    {
+      alert("Please Sign in Before Sending a Fax");
+      console.log("Code 02: Invalid Signin");
+      return;
+
     }
     console.log("sending");
     const response = await fetch(
@@ -198,7 +218,12 @@ function App()
     ) : (<>{signInOpen ? (<></>): (<button onClick={close_email} className="Email-Desktop"><img className="Email-Desktop" src="../src/assets/fax.png"></img></button>)}</>)}
 
     {signInOpen ? (<div className="Sign-In">
-    <div className="Tab-Header"><h1>Signer Inner</h1><button onClick={close_signin} className="Close-Button">X</button></div>
+      <div className="Tab-Header"><h1>Signer Inner</h1><button onClick={close_signin} className="Close-Button">X</button></div>
+      <div id="Sign-In-Container">
+        <label>Username</label><input value={formUsername} onInput={changeFormUsername}></input>
+        <label>Password</label><input value={formPassword} onInput={changeFormPassword}></input>
+        <input type="submit" value={"Sign In"} onClick={signin_request}></input>
+      </div>
 
     </div>) : (<>{emailOpen ? (<></>):(<button className="Signin-Desktop" onClick={close_signin} ><img className="Signin-Desktop" src="../src/assets/signin.png"></img></button>) }</>)}
 

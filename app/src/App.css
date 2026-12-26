@@ -207,6 +207,16 @@ img.Email-Info
     background-image: linear-gradient(to left,#EEE9D5,#F1F1EF,#F4F6F6);
 }
 
+#Sign-In-Container
+{
+    position: relative;
+    left:1%;
+    width: 98%;
+    top:0;
+    height:74%;
+    background-image: linear-gradient(to left,#EEE9D5,#F1F1EF,#F4F6F6);
+}
+
 img.Email-Img-Button
 {
     width: 50%;
