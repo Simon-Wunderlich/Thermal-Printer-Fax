@@ -44,7 +44,6 @@ void print(JsonObject msg) {
   
   if (msg["img"]["has_data"]) {
     const char* data = msg["img"]["data"];
-    size_t len = strlen(data);
     uint8_t bitmap_buffer[len]; 
     size_t output_len = 0;
     
@@ -53,14 +52,23 @@ void print(JsonObject msg) {
       sizeof(bitmap_buffer),
       &output_len,
       (const unsigned char*)data,
-      len
+      strlen(data)
     );
-    printer.printBitmap(
-      msg["img"]["width"].as<int>(), 
-      msg["img"]["height"].as<int>(), 
-      bitmap_buffer,
-      false
-    );
+
+    if (ret == 0)
+    {
+      printer.printBitmap(
+        msg["img"]["width"].as<int>(), 
+        msg["img"]["height"].as<int>(), 
+        bitmap_buffer,
+        false
+      );
+    }
+    else {
+      printer.setSize('S');
+      printer.println(F("IMAGE FAILED TO LOAD"));
+    }
+
   }
   printer.feed(2);  
 }
