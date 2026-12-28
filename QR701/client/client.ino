@@ -5,19 +5,25 @@
 #include <HTTPClient.h>
 #include <ArduinoJson.h>
 #include <WiFiManager.h>
+#include "mbedtls/base64.h"
+#include <SoftwareSerial.h>
 
-const String USER = "hi";
+const String USER = "Simon";
 
+const int BAUDRATE = 9600;
+const byte RX_PIN = 20; // goes to TX on printer
+const byte TX_PIN = 21; // goes to RX on 
+EspSoftwareSerial::UART printerSerial;
+Adafruit_Thermal printer(&printerSerial);
 
 void setup() {
-  Serial.begin(9600);
-  delay(2000);
-  while (!Serial) {
-    ;
-  }
+  Serial.begin(BAUDRATE);
 
+  printerSerial.begin(BAUDRATE, SWSERIAL_8N1, RX_PIN, TX_PIN, false);
+  printer.begin();
+  
   WiFiManager wm;
-  bool connected = wm.autoConnect("ESP32-Setup", "printer password");
+  bool connected = wm.autoConnect("Fax-Setup", "printer password");
 
   if (!connected) {
     Serial.println("Failed to connect. Restarting...");
@@ -32,28 +38,31 @@ void setup() {
 void print(JsonObject msg) {
   printer.justify('L');
   printer.setSize('S');
-  printer.println(F(msg["header"]));
+  printer.println(F(msg["header"].as<const char*>()));
   printer.setSize('M');
-  printer.println(F(msg["body"]));
+  printer.println(F(msg["body"].as<const char*>()));
   
   if (msg["img"]["has_data"]) {
+    const char* data = msg["img"]["data"];
+    size_t len = strlen(data);
+    uint8_t bitmap_buffer[len]; 
+    size_t output_len = 0;
+    
+    int ret = mbedtls_base64_decode(
+      bitmap_buffer,
+      sizeof(bitmap_buffer),
+      &output_len,
+      (const unsigned char*)data,
+      len
+    );
     printer.printBitmap(
-      msg["img"]["width"], 
-      msg["img"]["height"], 
-      msg["img"]["data"]
+      msg["img"]["width"].as<int>(), 
+      msg["img"]["height"].as<int>(), 
+      bitmap_buffer,
+      false
     );
   }
   printer.feed(2);  
-}
-
-void printerSleep(void) {
-    printer.sleep();
-    delay(3000L);
-}
-
-void printerWakeUp(void) {
-    printer.wake();
-    printer.setDefault();
 }
 
 void poll() {
@@ -78,14 +87,9 @@ void poll() {
   if (length == 0) {
     return;
   }
-
-  printerWakeUp();
-  
   for(int i = 0; i < length; i++) {
     print(doc["messages"][i].to<JsonObject>());
   }
-
-  printerSleep();
 }
 
 void loop() {
