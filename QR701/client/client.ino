@@ -44,6 +44,7 @@ void print(JsonObject msg) {
   
   if (msg["img"]["has_data"]) {
     const char* data = msg["img"]["data"];
+    size_t len = strlen(data);
     uint8_t bitmap_buffer[len]; 
     size_t output_len = 0;
     
@@ -52,7 +53,7 @@ void print(JsonObject msg) {
       sizeof(bitmap_buffer),
       &output_len,
       (const unsigned char*)data,
-      strlen(data)
+      len
     );
 
     if (ret == 0)
@@ -101,6 +102,8 @@ void poll() {
 }
 
 void loop() {
-  poll();
+  if (printer.hasPaper()) {
+    poll();
+  }
   delay(5000);
 }
