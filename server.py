@@ -62,7 +62,7 @@ def send_msg():
             msgs = empty_bank
         # check if an image has been sent
         img = {"has_data": False}
-        if "img_data" in data:
+        if data["img_data"]:
             img = processImg(data["img_data"])
         msgs["messages"].append(
             {"user_id": x, "header": header, "message": message, "img": img}
