@@ -11,8 +11,10 @@
   },
   "dependencies": {
     "@internationalized/date": "^3.12.2",
+    "@mantine/hooks": "^9.9.2",
     "paho-mqtt": "^1.1.0",
     "react": "^19.2.5",
+    "react-aria": "^3.54.0",
     "react-dom": "^19.2.5"
   },
   "devDependencies": {

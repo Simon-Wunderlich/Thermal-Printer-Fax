@@ -1,250 +1,233 @@
-import { useEffect, useState, useRef } from "react";
-import { DateFormatter } from "@internationalized/date"
+import "./index.css";
+import "./scanlines.css"
 import "./App.css";
-import Paho from "paho-mqtt";
-
-const formatter = new DateFormatter("en-GB", {
-  weekday: "short",
-  day: "numeric",
-  month: "short",
-  hour: "numeric",
-  minute: "numeric",
-  hour12: true
-})
+import { useState} from "react";
+import { useEffect } from "react";
 
 
-function App() {
-  const storedName = localStorage.getItem("name") || ""
+function App()
+{
+  const [recievers,setReievers] = useState(["All","Akira","Simon","Chris","Lachie","Fab"])
+  const [to, setTo] = useState([]);
+  const [messagee, setMessage] = useState("");
+  const [subject, setSubject] = useState("");
+  const [img, setImg] = useState(null);
+  const [user,setUser] = useState("");
+  const [emailOpen, setEmailOpen] = useState(true);
+  const [signInOpen, setSignInOpen] = useState(false);
+  const [isImgNull, setIsImgNull] = useState(true);
+  const [formUsername, setFormUsername] = useState("");
+  const [formPassword, setFormPassword] = useState("");
+  const [token, setToken] = useState("");
 
-  const [_name, set_Name] = useState(storedName);
-  const [name, setName] = useState(storedName);
-  const [img, setImg] = useState("");
-  const [topic, setTopic] = useState("all");
-  const [msg, setMsg] = useState("");
-  const clientRef = useRef(null);
-  const input = useRef(null);
-  const [justSubmitted, setJustSubmitted] = useState(false);
-  const [receivedConfirmationPrint, setReceivedConfirmationPrint] = useState(false)
-  const [receivedConfirmationQueue, setReceivedConfirmationQueue] = useState(false)
-  const [receivedFailure, setReceivedFailure] = useState(false)
-  const [receivedResponse,  setReceivedResponse] = useState(false);
-
-
-  useEffect(() => {
-    const video = document.getElementsByClassName('start')[0];
-
-    // Wait for video details to load before jumping to the timestamp
-    video.addEventListener('loadedmetadata', function() {
-      console.log(video.currentTime)
-      video.currentTime = 0; // Jump to 0 seconds
-      video.play()
-    });
-
-    video.addEventListener('timeupdate', function handleLoop() {
-      if (video.currentTime >= 4) {
-        const videoCont = document.getElementsByClassName('videoCont')[0];
-        if (!videoCont)
-          return
-        videoCont.remove()
-      }
-
-    })
-
-
-    // 1. Initialize the Client
-    const client = new Paho.Client(
-      "broker.hivemq.com", // Replace with your MQTT broker address
-      8884,
-      crypto.randomUUID(),
-    );
-
-
-    function showReturn(which)
-    {
-      console.log("showing the return");
-      if (which.type=="p")
-      {
-        console.log("it printed!");
-        setReceivedConfirmationPrint(true);
-        setTimeout(() => { setReceivedConfirmationPrint(false) }, 2000);
-      }
-      else
-      {
-        setReceivedConfirmationQueue(true);
-        setTimeout(() => { setReceivedConfirmationQueue(false) }, 2000);
-      }
-    }
-
-    function on_message(message)
-    {
-      setReceivedResponse(true);
-      console.log("Recieved Return from Printer");
-      const data = JSON.parse(message.payloadString);
-      console.log(data);
-      console.log(data.topic);
-      console.log(data.type);
-      showReturn(data);
-    }
-
-    client.onMessageArrived = on_message;
-
-    // 2. Setup Callbacks
-    client.onConnectionLost = (responseObject) => {
-      console.log("Connection Lost: " + responseObject.errorMessage);
-    };
-
-    // 3. Connect to the Broker
-    client.connect({
-      useSSL: true,
-      onSuccess: () => {
-        console.log("Connected to MQTT Broker");
-        // 4. Subscribe after connecting
-        client.subscribe("70656e6973/acknowledge")
-        client.subscribe("70656e6973/statusreply")
-      },
-      onFailure: (message) => {
-        console.log("Connection Failed: " + message.errorMessage);
-      },
-    });
-
-    clientRef.current = client;
-    // 5. Cleanup on unmount
-    return () => {
-      if (clientRef.current && clientRef.current.isConnected()) {
-        clientRef.current.disconnect();
-      }
-    };
-  }, []);
-
-  // Function to Publish Messages
-  const sendMessage = (e) => {
-    e.preventDefault();
-    if (msg === "" && img === "") return;
-    if (clientRef.current && clientRef.current.isConnected()) {
-      const message = new Paho.Message(
-        JSON.stringify({
-          msg: msg,
-          img: img,
-          header: name
-            // + " at " + formatter.format(new Date()),
-        }),
-      );
-      message.destinationName = "70656e6973/" + topic;
-      clientRef.current.send(message);
-      showSubmission();
-      setMsg("");
-      setImg("");
-      input.current.value = "";
-      setTimeout(() => {
-        if (receivedResponse && !(receivedConfirmationPrint||receivedConfirmationQueue)) {
-          setReceivedResponse(false);
-        }
-        else {
-          setReceivedFailure(true);
-          setReceivedResponse(false);
-          setTimeout(() => { setReceivedFailure(false) }, 2000);
-        }
-      }, 10000);
-    }
-  };
-  function showSubmission() {
-    console.log("Sent. Confirmation light enabling");
-    setJustSubmitted(true);
-    // setTimeout(, 20000);
-    setTimeout(() => {
-      setJustSubmitted(false);
-    }, 2000);
-  }
-
-  function getActivePrinters()
+  function signin_request()
   {
-    if (clientRef.current && clientRef.current.isConnected()) {
-      const message = new Paho.Message(
-        JSON.stringify({
-          msg: "youalive?",
-        }),
-      );
-      message.destinationName = "70656e6973/status";
-      clientRef.current.send(message);
-    }
-    setTimeout(() =>
-    {
-      getActivePrinters()
-    }, 20000)
+    return;
   }
-  useEffect(()=>{getActivePrinters()})
+
+  function changeMessage(e)
+  {
+    setMessage(e.target.value);
+    console.log(isImgNull());
+    console.log(img);
+  }
+  function changeSubject(e)
+  {
+    setSubject(e.target.value);
+  }
+  function changeFormUsername(e)
+  {
+    setFormUsername(e.target.value);
+  }
+  function changeFormPassword(e)
+  {
+    setFormPassword(e.target.value);
+  }
+
+  function delete_img()
+  {
+    setImg(null);
+  }
+  useEffect(() =>
+  {
+    setIsImgNull(img == null);
+  },[img])
 
   const handleFileChange = (event) => {
-    const files = event.target.files;
-    if (files && files.length > 0) {
-      const uploadedFile = files[0];
-      const reader = new FileReader();
+    console.log("hi");
+      const files = event.target.files;
+      if (files && files.length > 0) {
+        const uploadedFile = files[0];
+        const reader = new FileReader();
 
-      reader.onload = async (event) => {
-        const fileData = event.target.result.toString();
-        setImg(fileData);
-      };
-      reader.readAsDataURL(uploadedFile);
-    }
-  };
+        reader.onload = async (event) => {
+          console.log("hello");
+          const fileData = event.target.result.toString();
+          setImg(fileData);
+        };
+        reader.readAsDataURL(uploadedFile);
+      }
+    };
 
-  function storeName(e) {
-    e.preventDefault();
-    setName(_name)
-    if (_name)
-      localStorage.setItem("name", _name)
+  function BigImagebutton(file_path)
+  {
+    return <><button className="Email-Img-Button" onClick={sendMessage}><img className="Email-Img-Button" src={file_path}></img><p className="Email-Img-Button">send</p></button></>
   }
 
-  return (
-    <div style={{height:"100vh", overflow:"clip", position:"relative"}}>
-      <div className={"videoCont"}>
-        <video muted autoPlay className={"start"}>
-          <source src={window.innerWidth > 1000 ? "/FaxBoot.mov" : "/FaxBoot_mobile.mov"} type="video/quicktime"/>
-        </video>
-      </div>
-        { !name ?
-            <div className={"bg-blank"}>
-              <form onSubmit={(e) => storeName(e)} className="sendForm">
-                <div className={"nameInput"}>
-                  <p>Enter your name</p>
-                  <input onInput={(e) => set_Name(e.target.value)}/>
-                  <button style={{width: "40px", height: "30px"}}>Ok</button>
-                </div>
-              </form>
+  async function sendMessage()
+  {
+    if (to==[]||(messagee==""&&img==null))
+    {
+      alert("Cannot send an Empty Message");
+      console.log("Code 01: Invalid Message");
+      return;
+    }
+    if (user == "")
+    {
+      alert("Please Sign in Before Sending a Fax");
+      console.log("Code 02: Invalid Signin");
+      return;
+
+    }
+    console.log("sending");
+    const response = await fetch(
+      'https://fax.sorry.horse/server/set', {
+        headers:
+        {
+          'Content-Type': 'application/json'
+        },
+        method: "POST",
+        body:
+            JSON.stringify({user_id:to,sender:user,message:messagee,img_data:img,subj:subject})
+    },
+    );
+    // let cool = await response.json();
+    // console.log(cool);0
+    console.log("sending");
+    setTo([]);
+    setMessage("");
+  }
+
+  function close_email()
+  {
+    setEmailOpen(!emailOpen);
+  }
+  function close_signin()
+  {
+    setSignInOpen(!signInOpen);
+  }
+
+  function EmailInfoStuff(){
+    return <div className="Email-Info-Singular">
+    <img className="Email-Info" src={"../src/assets/Subject.png"}></img>
+    <label className="Email-Info" htmlFor={"Subject"}>{"Subject"}:</label>
+    <input className="Email-Info textbox" name={"Subject"} value={subject} onInput={changeSubject} ></input>
+  </div>
+  }
+
+  function check_all(target)
+  {
+    return (target != "All");
+  }
+
+
+  function add_reciever(e)
+  {
+
+    if (to.includes("All"))
+    {
+      console.log(to);
+      setTo(to.filter(check_all));
+      console.log(to);
+    }
+    if (!to.includes(e.target.value))
+    {
+      setTo(to => [...to, e.target.value]);
+      console.log("adding to to");
+    }
+    if (e.target.value =="All")
+    {
+      setTo(["All"]);
+    }
+
+  }
+
+  function AllRecievers()
+  {
+    return <>
+
+        <div id="popover">
+        {recievers.map((item,index) => (<><input key={index} className="Reciever"type="button" onClick={add_reciever} value={item}></input></>))}
+        </div>
+
+
+
+    </>
+  }
+
+  function remove_reciever(e)
+  {
+    let newarr = [];
+    for (let i = 0; i < to.length; i++)
+    {
+      if (to[i] != e.target.value)
+      {
+        newarr.push(to[i])
+      }
+    }
+    setTo(newarr);
+  }
+
+  function EmailRecievers()
+  {
+    return <button className="Email-Info-Singular">
+    <img className="Email-Info" src={"../src/assets/To.png"}></img>
+      <label className="Email-Info" htmlFor={"To"}>{"To"}:</label>
+      <div className="replacementboxtext">{to.map((item) => <><p className="replacementboxtext">{item}</p><button onClick={remove_reciever} className="replacementboxtext" value={item}>x</button></>) }</div>
+      <input className="Email-Info textbox" disabled name={"To"} />
+      <AllRecievers></AllRecievers>
+  </button>
+  }
+
+  return <><div id="Desktop">
+    <div className="scanline">
+      <img className="cristal" id="image" src="../src/assets/texture.png"/>
+			</div>
+    {emailOpen ? (
+      <div id="Email">
+      <div className="Tab-Header"><h1>Fax Client</h1><button onClick={close_email} className="Close-Button">X</button></div>
+      <div id="Email-Container">
+          <div className="Useless-Button"><button className="Useless-Button" id="File-Button">File<label htmlFor="file" id="File-Dropdown">Insert</label></button><button className="Useless-Button">View</button><button className="Useless-Button">hehe</button></div>
+          <div id="Email-Gap"></div>
+        <div id="Email-Buttons">{BigImagebutton("../src/assets/send.png")}</div>
+          <div id="Email-Info">
+            {EmailRecievers()}
+            {/* {AllRecievers()}*/}
+            {EmailInfoStuff("Subject")}
+
+            <div className="bottom-field">
+              <input type="file" id="file" onChange={handleFileChange} hidden></input> <label htmlFor="file"><img className="imageupload" src="../src/assets/attach.png"></img></label>
+              {isImgNull ? (<></>):(<><img className="bottom-field" src={img}></img><button onClick={delete_img} className="bottom-field">x</button></>)}
             </div>
-         :
-            <div className={"bg"}>
+          </div>
 
-            <form onSubmit={sendMessage} className="sendForm">
-          <select onChange={(e) => setTopic(e.target.value)}>
-            <option value={"all"}>All</option>
-            <option value={"chris"}>Chris</option>
-            <option value={"simon"}>Simon</option>
-            <option value={"lachie"}>Lachie</option>
-            <option value={"akira"}>Akira</option>
-          </select>
-          <textarea
-            onChange={(event) => setMsg(event.target.value)}
-            ref={input}
-            type=""
-          />
-          <label htmlFor="file-upload" className="custom-file-upload">
-            Upload img
-          </label>
-          <input type="file" id="file-upload" onChange={handleFileChange} />
-          <button id="send" type={"submit"}>
-            Send!
-          </button>
-        </form>
-
-          {justSubmitted ? <div className="conf_light" id="submit_conf"></div> : <></>}
-          {receivedConfirmationPrint ? <div className="conf_light"  id="print_conf"></div> : <></>}
-          {receivedConfirmationQueue ? <div className="conf_light" id="queue_conf"></div> : <></>}
-          {receivedFailure ? <div className="conf_light" id="fail_conf"></div> : <></>}
+        <div><textarea className="textbox" id="Email-Text" value={messagee} onInput={changeMessage}></textarea></div>
       </div>
-        }
-    </div>
-  );
-}
 
+    </div>
+    ) : (<>{signInOpen ? (<></>): (<button onClick={close_email} className="Email-Desktop"><img className="Email-Desktop" src="../src/assets/fax.png"></img></button>)}</>)}
+
+    {signInOpen ? (<div className="Sign-In">
+      <div className="Tab-Header"><h1>Signer Inner</h1><button onClick={close_signin} className="Close-Button">X</button></div>
+      <div id="Sign-In-Container">
+        <label>Username</label><input value={formUsername} onInput={changeFormUsername}></input>
+        <label>Password</label><input value={formPassword} onInput={changeFormPassword}></input>
+        <input type="submit" value={"Sign In"} onClick={signin_request}></input>
+      </div>
+
+    </div>) : (<>{emailOpen ? (<></>):(<button className="Signin-Desktop" onClick={close_signin} ><img className="Signin-Desktop" src="../src/assets/signin.png"></img></button>) }</>)}
+
+  </div></>
+
+}
 export default App;

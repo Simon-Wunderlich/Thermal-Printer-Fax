@@ -9,7 +9,8 @@ from flask_cors import CORS
 app = Flask(__name__)
 CORS(app)
 
-empty_bank = {"count" : 0, "messages" : []}
+empty_bank = {"count": 0, "messages": []}
+
 
 # need to figure out how to parse through user_id from js
 @app.route("/server/poll/<user_id>")
@@ -31,8 +32,6 @@ def get_msgs(user_id):
 
 
 def processImg(img_data):
-    _, encoded = img_data.split(",", 1)
-    image_bytes = base64.b64decode(encoded)
 
     img = Image.open(BytesIO(image_bytes)).convert("L")
 
@@ -50,26 +49,30 @@ def generateHeader(sender):
 
 @app.route("/server/set", methods=["POST"])
 def send_msg():
-    data = request.get_json();
+    data = request.get_json()
     user_id = data["user_id"]
     message = data["message"]
     header = generateHeader(data["sender"])
-    try:
-        # load msg backlog
-        with open("msgbank/" + user_id + ".json", "r") as f:
-            msgs = json.load(f)
-    except:
-        msgs = empty_bank
-    # check if an image has been sent
-    img = { "has_data" : False }
-    if "img_data" in data:
-        img = processImg(data["img_data"])
-    msgs["messages"].append(
-        {"user_id": user_id, "header": header, "body": message, "img": img}
-    )
-    msgs["count"] += 1
-    with open("msgbank/" + user_id + ".json", "w") as f:
-        json.dump(msgs, f, indent=4)
+    for x in user_id:
+        try:
+            # load msg backlog
+            with open("msgbank/" + x + ".json", "r") as f:
+                msgs = json.load(f)
+        except:
+            msgs = empty_bank
+        # check if an image has been sent
+        img = {"has_data": False}
+        if "img_data" in data:
+            img = processImg(data["img_data"])
+        msgs["messages"].append(
+            {"user_id": x, "header": header, "message": message, "img": img}
+        )
+        msgs["count"] += 1
+        with open("msgbank/" + x + ".json", "w") as f:
+            json.dump(msgs, f, indent=4)
+    # bing bong- change
+    response = jsonify(msgs)
+    return response
 
     return "Success", 200
 
