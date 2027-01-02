@@ -32,8 +32,7 @@ def get_msgs(user_id):
 
 
 def processImg(img_data):
-
-    img = Image.open(BytesIO(image_bytes)).convert("L")
+    img = Image.open(BytesIO(img_data)).convert("L")
 
     bmp_buffer = BytesIO()
     img.save(bmp_buffer, format="BMP")
@@ -41,7 +40,7 @@ def processImg(img_data):
     bmp_bytes = bmp_buffer.getvalue()
 
     width, height = img.size
-    return { "has_data": True, "width": width, "height": height, "data": encoded }
+    return { "has_data": True, "width": width, "height": height, "data": img_data }
 
 def generateHeader(sender):
     time = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -70,10 +69,6 @@ def send_msg():
         msgs["count"] += 1
         with open("msgbank/" + x + ".json", "w") as f:
             json.dump(msgs, f, indent=4)
-    # bing bong- change
-    response = jsonify(msgs)
-    return response
-
     return "Success", 200
 
 
